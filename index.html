@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123B70">
+  <title>Agenda Fit | Personal Trainer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <!-- Manifest: permite que el navegador ofrezca instalar la app -->
+  <link rel="manifest" href="manifest.json">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">⚡</div>
+      <div><span class="brand-small">PERSONAL TRAINER</span><h1>AGENDA <b>FIT</b></h1></div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-outline" id="exportar">↓ Exportar</button>
+      <label class="btn btn-outline file-button" for="importar">↑ Importar</label>
+      <input id="importar" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="welcome">
+      <div><p class="eyebrow">ORGANIZÁ TU ENTRENAMIENTO</p><h2>Tu agenda, <span>tu progreso.</span></h2>
+      <p class="sub">Administrá alumnos, sesiones y turnos desde un solo lugar.</p></div>
+      <div class="welcome-icon">🏋️</div>
+    </section>
+
+    <section class="summary-grid" aria-label="Resumen">
+      <article class="summary-card"><div class="summary-icon blue">👥</div><div><span>Alumnos registrados</span><strong id="total-contactos">0</strong></div></article>
+      <article class="summary-card"><div class="summary-icon orange">📅</div><div><span>Sesiones de hoy</span><strong id="eventos-hoy">0</strong></div></article>
+      <article class="summary-card"><div class="summary-icon pale">⏱️</div><div><span>Próxima sesión</span><strong class="next-value" id="proximo-evento">Sin sesiones</strong></div></article>
+    </section>
+
+    <section class="toolbar">
+      <div class="tabs" role="tablist">
+        <button class="tab active" data-tab="contactos">👥 Alumnos</button>
+        <button class="tab" data-tab="eventos">📆 Sesiones y turnos</button>
+      </div>
+      <div class="search-wrap"><span>⌕</span><input id="buscador" type="search" placeholder="Buscar alumno, sesión o lugar..."></div>
+    </section>
+
+    <section class="panel active" id="panel-contactos">
+      <div class="section-heading"><div><p class="eyebrow">TU COMUNIDAD</p><h2>Alumnos</h2></div><span class="section-note">Ficha de contacto y seguimiento</span></div>
+      <div class="content-grid">
+        <form class="form-card" id="form-contacto">
+          <div class="form-title"><span class="form-symbol">＋</span><div><h3 id="titulo-form-contacto">Nuevo alumno</h3><p>Completá los datos del alumno.</p></div></div>
+          <input type="hidden" id="contacto-id">
+          <label for="contacto-nombre">Nombre y apellido *</label><input id="contacto-nombre" required placeholder="Ej. Martina López">
+          <label for="contacto-telefono">Teléfono</label><input id="contacto-telefono" type="tel" placeholder="Ej. 381 555 0000">
+          <label for="contacto-email">Email</label><input id="contacto-email" type="email" placeholder="alumno@email.com">
+          <label for="contacto-notas">Objetivos / notas</label><textarea id="contacto-notas" rows="3" placeholder="Objetivo, nivel, observaciones..."></textarea>
+          <div class="form-actions"><button class="btn btn-primary" type="submit" id="guardar-contacto">＋ Guardar alumno</button><button class="btn btn-quiet" type="button" id="cancelar-contacto" hidden>Cancelar</button></div>
+        </form>
+        <div class="list-area"><div class="list-heading"><h3>Listado de alumnos</h3><span id="cantidad-contactos" class="count">0 alumnos</span></div><div id="lista-contactos" class="cards-list"></div></div>
+      </div>
+    </section>
+
+    <section class="panel" id="panel-eventos">
+      <div class="section-heading"><div><p class="eyebrow">PLANIFICACIÓN</p><h2>Sesiones y turnos</h2></div><span class="section-note">Organizá tus clases y horarios</span></div>
+      <div class="today-banner"><div class="today-icon">☀️</div><div><strong>Tu día de entrenamiento</strong><p id="texto-hoy">Revisá las sesiones programadas para hoy.</p></div><button id="ir-hoy" class="btn btn-small">Ver agenda</button></div>
+      <div class="content-grid">
+        <form class="form-card" id="form-evento">
+          <div class="form-title"><span class="form-symbol orange-symbol">＋</span><div><h3 id="titulo-form-evento">Nueva sesión</h3><p>Agendá una clase o evaluación.</p></div></div>
+          <input type="hidden" id="evento-id">
+          <label for="evento-titulo">Tipo de sesión *</label>
+          <select id="evento-titulo" required><option value="">Seleccionar...</option><option>Entrenamiento personalizado</option><option>Entrenamiento funcional</option><option>Evaluación física</option><option>Seguimiento / control</option><option>Clase grupal</option><option>Otro</option></select>
+          <label for="evento-contacto">Alumno</label><select id="evento-contacto"><option value="">Sin alumno asignado</option></select>
+          <div class="two-fields"><div><label for="evento-fecha">Fecha *</label><input id="evento-fecha" type="date" required></div><div><label for="evento-hora">Hora *</label><input id="evento-hora" type="time" required></div></div>
+          <label for="evento-lugar">Lugar</label><input id="evento-lugar" placeholder="Ej. Gimnasio / Plaza / Domicilio">
+          <div class="form-actions"><button class="btn btn-primary orange-button" type="submit" id="guardar-evento">＋ Guardar sesión</button><button class="btn btn-quiet" type="button" id="cancelar-evento" hidden>Cancelar</button></div>
+        </form>
+        <div class="list-area"><div class="list-heading"><h3>Próximas sesiones</h3><span id="cantidad-eventos" class="count">0 sesiones</span></div><div id="lista-eventos" class="cards-list"></div></div>
+      </div>
+    </section>
+    <footer>AGENDA FIT <span>•</span> Constancia, disciplina y progreso.</footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script>
+    // Registrar el service worker solo si el navegador lo admite
+    if ("serviceWorker" in navigator) {
+      // Esperamos a que la página termine de cargar para no frenar su arranque
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js");
+      });
+    }
+  </script>
+</body>
+</html>
